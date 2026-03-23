@@ -144,6 +144,14 @@ public class PostService {
     }
 
     /**
+     * ID로 게시글 엔티티를 조회한다. 없으면 {@link PostException}(POST_NOT_FOUND).
+     */
+    public Post getPostByIdOrThrow(Long postId) {
+        return postRepository.findById(postId)
+                .orElseThrow(() -> new PostException(PostErrorCode.POST_NOT_FOUND));
+    }
+
+    /**
      * "게시글 Slice -> DTO SliceResponse" 변환 로직을 공통화한 메서드.
      *
      * 메인 피드와 프로필 게시글 목록은
@@ -196,4 +204,6 @@ public class PostService {
                 .sorted(Comparator.comparing(PostImage::getImgOrder))
                 .toList();
     }
+
+
 }
