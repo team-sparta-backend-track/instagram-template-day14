@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+
 /**
  * 게시글에 달리는 댓글 엔티티 (원댓글·대댓글 동일 테이블, Self-Join).
  *
@@ -53,6 +54,7 @@ public class Comment extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_id")
     private Comment parent;
+
 
     // TODO Day 14: Follow.create(...)처럼 정적 팩토리 메서드로 생성 캡슐화 (검증 로직은 서비스와 역할 분리 합의)
     public static Comment create(Post post, Member writer, String content, Comment parent) {

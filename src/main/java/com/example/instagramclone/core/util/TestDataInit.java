@@ -105,7 +105,7 @@ public class TestDataInit implements ApplicationRunner {
         seedPostLikeRelations(savedMembers, postsByMember);
 
         // 댓글·대댓글 (Day 14 Step 3 API: 원댓글 목록 + replyCount) 테스트용
-//        seedCommentThreads(savedMembers, postsByMember);
+        seedCommentThreads(savedMembers, postsByMember);
 
         System.out.println("테스트용 계정 5개, 팔로우, 좋아요, 댓글/대댓글 스레드, 피드 세팅 완료! (게시물 총 25개)");
     }
